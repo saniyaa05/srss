@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="jumbotron text-center">
+    <h1>Қонақ үй брондау жүйесіне қош келдіңіз!</h1>
+    <p class="lead">Бұл сайт Django framework-і арқылы жасалған. Мұнда сіз бөлмелерді көріп, онлайн брондай аласыз.</p>
+    <hr>
+    <p>Жобаның негізгі мүмкіндіктері:</p>
+    <ul class="list-unstyled">
+        <li>✅ Бөлмелер тізімін қарау</li>
+        <li>✅ Әр бөлменің толық сипаттамасы</li>
+        <li>✅ Онлайн брондау формасы</li>
+    </ul>
+    <a href="{% url 'room_list' %}" class="btn btn-primary btn-lg">Бөлмелерді көру</a>
+</div>
+{% endblock %}

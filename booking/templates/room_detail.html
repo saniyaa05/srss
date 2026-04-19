@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Басты бет</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'room_list' %}">Бөлмелер</a></li>
+            <li class="breadcrumb-item active">№{{ room.room_number }} нөмірі</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm p-4">
+                <h1 class="display-5 fw-bold">№{{ room.room_number }} нөмір</h1>
+                <p class="badge bg-info text-dark fs-6">{{ room.category.name }}</p>
+                <hr>
+                
+                <h4 class="text-muted small">Категория сипаттамасы:</h4>
+                <p>{{ room.category.description }}</p>
+
+                <h2 class="text-primary my-4">{{ room.price_per_night }} ₸ <small class="text-muted fs-6">/ тәулігіне</small></h2>
+
+                <div class="d-grid gap-2">
+                    {% if room.is_available %}
+                        <div class="alert alert-success text-center py-2">
+                            <strong>Қазір бос</strong> — Брондауға қолжетімді
+                        </div>
+                        <a href="{% url 'add_booking' %}" class="btn btn-warning btn-lg fw-bold">Қазір брондау</a>
+                    {% else %}
+                        <div class="alert alert-danger text-center py-2">
+                            <strong>Бос емес</strong> — Бұл бөлме қазір бос емес
+                        </div>
+                        <button class="btn btn-secondary btn-lg" disabled>Брондау мүмкін емес</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <h3 class="mb-4">Осы бөлме бойынша соңғы брондар</h3>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Қонақ есімі</th>
+                        <th>Келу күні</th>
+                        <th>Кету күні</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in room.booking_set.all %}
+                        <tr>
+                            <td>{{ booking.guest_name }}</td>
+                            <td>{{ booking.check_in }}</td>
+                            <td>{{ booking.check_out }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="3" class="text-center text-muted">Бұл бөлме бойынша әлі ешқандай жазба жоқ.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

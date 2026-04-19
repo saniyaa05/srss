@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Біздің нөмірлер</h2>
+
+<form method="get" class="mb-4 d-flex gap-2">
+    <input type="number" name="max_price" class="form-control" placeholder="Макс. баға (₸)">
+    <button type="submit" class="btn btn-info">Сүзу</button>
+</form>
+
+<div class="row">
+    {% for room in rooms %}
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">№{{ room.room_number }}</h5>
+                <p class="card-text">Категория: {{ room.category.name }}</p>
+                <p class="text-primary fw-bold">{{ room.price_per_night }} ₸</p>
+                <a href="{% url 'room_detail' room.id %}" class="btn btn-outline-primary">Толығырақ</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>Мұндай бағаға бөлмелер табылмады.</p>
+    {% endfor %}
+</div>
+{% endblock %}
